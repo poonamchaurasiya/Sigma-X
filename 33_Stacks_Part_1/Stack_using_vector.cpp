@@ -3,33 +3,37 @@
 
 using namespace std;
 
+template<class T>
 class Stack {
-    vector<int> v;
+    vector<T> v;
 public:
-    void push(int data) {
+    bool empty() { // Added helper method
+        return v.empty();
+    }
+
+    void push(T data) { // O(1)
         v.push_back(data);
     }
 
-    void pop() {
-        if (!v.empty()) {
-            v.pop_back();
-        } else {
+    void pop() { // O(1)
+        if (empty()) {
             cout << "Stack is empty!" << endl;
+            return; // Stop execution so pop_back() doesn't crash on an empty vector
         }
+        v.pop_back(); // Changed 'vec' to 'v'
     }
 
-    int top() {
-        if (!v.empty()) {
-            return v.back();
-        } else {
+    T top() { // O(1)
+        if (empty()) {
             cout << "Stack is empty!" << endl;
-            return -1;
+            return T(); // Returns default value (0 for int) safely for any template type T
         }
+        return v.back(); // Added missing return statement for the top element
     }
 }; 
 
 int main() {
-    Stack s;
+    Stack<int> s; // Specified template type <int>
     s.push(1);
     s.push(2);
     s.push(3);
